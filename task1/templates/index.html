@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Compressor</title>
+</head>
+<body>
+
+<h2>Lossless Image Compression</h2>
+
+<input type="file" id="file">
+<button onclick="upload()">Compress</button>
+
+<h3 id="output"></h3>
+
+<script>
+async function upload() {
+    let file = document.getElementById("file").files[0];
+
+    let formData = new FormData();
+    formData.append("image", file);
+
+    let res = await fetch("http://127.0.0.1:5000/compress", {
+        method: "POST",
+        body: formData
+    });
+
+    let data = await res.json();
+
+    document.getElementById("output").innerText =
+        "Image: " + data.width + "x" + data.height + "\n" +
+        "Original Size: " + data.original_size + " bytes\n" +
+        "Compressed Size: " + data.compressed_size + " bytes\n" +
+        "Bitstream: " + data.bitstream_length + " bits\n" +
+        "Compression Ratio: " + data.compression_ratio + "x";
+}
+</script>
+
+</body>
+</html>
